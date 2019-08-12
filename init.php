@@ -89,10 +89,12 @@ class Af_Zz_Api_Resize extends Plugin {
 				}
 			}
 
-			if ($need_stamp || !$need_alpha)
+			/*if ($need_stamp || !$need_alpha)
 				@imageJpeg($t_im, $output_filename, 75);
 			else
-				@imagePng($t_im, $output_filename, 5);
+				@imagePng($t_im, $output_filename, 5);*/
+
+			imagewebp($t_im, $output_filename, 80);
 
 			imageDestroy($o_im);
 			imageDestroy($t_im);
@@ -204,6 +206,10 @@ class Af_Zz_Api_Resize extends Plugin {
 	function hook_render_article_api($params) {
 		$need_saving = false;
 		$width = (int) clean($_REQUEST["resize_width"]);
+		$enabled = sql_bool_to_bool(clean($_REQUEST["resize_enabled"]));
+
+		if (!$enabled || !$width)
+			return $params["headline"];
 
 		$doc = new DOMDocument();
 		if (@$doc->loadHTML('<?xml encoding="UTF-8">' . $params["headline"]["content"])) {
@@ -221,19 +227,27 @@ class Af_Zz_Api_Resize extends Plugin {
 				}
 			}
 
-			$vids = $xpath->query("(//picture)");
+			$vids = $xpath->query("//video[@poster]");
 
 			foreach ($vids as $vid) {
-				$vsrcs = $xpath->query("source", $vid);
+				$new_poster = $this->rewrite_url_if_needed($vid->getAttribute("poster"), $width);
 
-				foreach ($vsrcs as $vsrc) {
-					$new_src = $this->rewrite_url_if_needed($vsrc->getAttribute("src"), $width);
+				if ($new_poster != $vid->getAttribute("src")) {
+					$vid->setAttribute("poster", $new_poster);
 
-					if ($new_src != $vsrc->getAttribute("src")) {
-						$vid->setAttribute("src", $new_src);
+					$need_saving = true;
+				}
+			}
 
-						$need_saving = true;
-					}
+			$psrcs = $xpath->query("//picture/source");
+
+			foreach ($psrcs as $src) {
+				$new_src = $this->rewrite_url_if_needed($src->getAttribute("src"), $width);
+
+				if ($new_src != $src->getAttribute("src")) {
+					$src->setAttribute("src", $new_src);
+
+					$need_saving = true;
 				}
 			}
 		}
