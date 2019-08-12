@@ -3,10 +3,9 @@
 Downsamples images if an API client requests the backend to do so. Useful for
 slow or unreliable network connections, i.e. mobile internet.
 
-This plugin handles two additional parameters passed to ``getHeadlines`` or ``getArticle`` 
-API call:
+This plugin handles an additional parameter passed to ``getHeadlines`` 
+or ``getArticle`` API calls:
 
-* ``resize_enabled`` (bool) - enable or disable resizing
 * ``resize_width`` (int) - target width (or height, plugin resizes based on a larger dimension)
 
 Images are saved in a WEBP format.

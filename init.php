@@ -110,7 +110,7 @@ class Af_Zz_Api_Resize extends Plugin {
 		$flag_filename = CACHE_DIR . "/images/" . sha1($url) . ".flag";
 		$resized_filename = CACHE_DIR . "/images/" . sha1($url) . "-$width";
 
-		if (!file_exists($flag_filename) || !$width) {
+		if (!file_exists($flag_filename) || $width <= 0) {
 			header("Location: $url");
 			return;
 		}
@@ -206,9 +206,8 @@ class Af_Zz_Api_Resize extends Plugin {
 	function hook_render_article_api($params) {
 		$need_saving = false;
 		$width = (int) clean($_REQUEST["resize_width"]);
-		$enabled = sql_bool_to_bool(clean($_REQUEST["resize_enabled"]));
 
-		if (!$enabled || !$width)
+		if ($width <= 0)
 			return $params["headline"];
 
 		$doc = new DOMDocument();
