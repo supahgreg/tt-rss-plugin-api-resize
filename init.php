@@ -20,9 +20,13 @@ class Af_Zz_Api_Resize extends Plugin {
 		$host->add_hook($host::HOOK_RENDER_ARTICLE_API, $this);
 	}
 
-	private function make_thumbnail($input_filename, $output_filename, $dim_max_x = 600, $dim_max_y = 600, $force_stamp = false) {
+	private function make_thumbnail($input_filename, $output_filename, $dim_max_x = 600, $dim_max_y = 600, $content_type = "", $force_stamp = false) {
 
-		$o_im = @imagecreatefromstring(file_get_contents($input_filename));
+		if ($content_type == "image/webp") {
+			$o_im = @imagecreatefromwebp($input_filename);
+		} else {
+			$o_im = @imagecreatefromstring(file_get_contents($input_filename));
+		}
 
 		if ($o_im) {
 			$imageinfo = @getimagesizefromstring($input_filename);
@@ -104,7 +108,7 @@ class Af_Zz_Api_Resize extends Plugin {
 			if (file_exists($resized_filename) && filesize($resized_filename) > 0)
 				send_local_file($resized_filename);
 			else {
-				$this->make_thumbnail($local_filename, $resized_filename, $width, $width);
+				$this->make_thumbnail($local_filename, $resized_filename, $width, $width, mime_content_type($local_filename));
 
 				if (file_exists($resized_filename) && filesize($resized_filename) > 0)
 					send_local_file($resized_filename);
@@ -124,7 +128,7 @@ class Af_Zz_Api_Resize extends Plugin {
 					if (file_exists($resized_filename) && filesize($resized_filename) > 0)
 						send_local_file($resized_filename);
 					else {
-						$this->make_thumbnail($local_filename, $resized_filename, $width, $width);
+						$this->make_thumbnail($local_filename, $resized_filename, $width, $width, mime_content_type($local_filename));
 
 						if (file_exists($resized_filename) && filesize($resized_filename) > 0)
 							send_local_file($resized_filename);
