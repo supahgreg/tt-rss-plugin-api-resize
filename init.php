@@ -202,15 +202,17 @@ class Af_Zz_Api_Resize extends Plugin {
 		return $url;
 	}
 
-	function hook_render_article_api($params) {
+	function hook_render_article_api($row) {
 		$need_saving = false;
 		$width = (int) clean($_REQUEST["resize_width"]);
 
+		$article = isset($row['headline']) ? $row['headline'] : $row['article'];
+
 		if ($width <= 0)
-			return $params["headline"];
+			return $article;
 
 		$doc = new DOMDocument();
-		if (@$doc->loadHTML('<?xml encoding="UTF-8">' . $params["headline"]["content"])) {
+		if (@$doc->loadHTML('<?xml encoding="UTF-8">' . $article["content"])) {
 			$xpath = new DOMXPath($doc);
 			$imgs = $xpath->query("//img[@src]");
 
@@ -250,8 +252,8 @@ class Af_Zz_Api_Resize extends Plugin {
 			}
 		}
 
-		if (is_array($params["headline"]["attachments"])) {
-			$tmp =& $params["headline"]["attachments"];
+		if (is_array($article["attachments"])) {
+			$tmp =& $article["attachments"];
 
 			for ($i = 0; $i < count($tmp); $i++) {
 				if (preg_match("/image/", $tmp[$i]["content_type"])) {
@@ -261,9 +263,9 @@ class Af_Zz_Api_Resize extends Plugin {
 		}
 
 		if ($need_saving)
-			$params["headline"]["content"] = $doc->saveHTML();
+			$article["content"] = $doc->saveHTML();
 
-		return $params["headline"];
+		return $article;
 	}
 
 	function api_version() {
