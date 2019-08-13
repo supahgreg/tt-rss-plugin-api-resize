@@ -110,7 +110,7 @@ class Af_Zz_Api_Resize extends Plugin {
 		if ($this->cache->getSize($local_filename) > 0) {
 
 			if ($this->cache->getSize($resized_filename) > 0)
-				send_local_file($this->cache->getFullPath($resized_filename));
+				$this->cache->send($resized_filename);
 			else {
 				$this->make_thumbnail(
 					$this->cache->getFullPath($local_filename),
@@ -120,9 +120,9 @@ class Af_Zz_Api_Resize extends Plugin {
 					$this->cache->getMimeType($local_filename));
 
 				if ($this->cache->getSize($resized_filename) > 0)
-					send_local_file($this->cache->getFullPath($resized_filename));
+					$this->cache->send($resized_filename);
 				else
-					send_local_file($this->cache->getFullPath($local_filename));
+					$this->cache->send($local_filename);
 			}
 
 		} else {
@@ -136,7 +136,7 @@ class Af_Zz_Api_Resize extends Plugin {
 					header("Content-type: $mimetype");
 
 					if ($this->cache->getSize($resized_filename) > 0)
-						send_local_file($this->cache->getFullPath($resized_filename));
+						$this->cache->send($resized_filename);
 					else {
 
 						$this->make_thumbnail(
@@ -147,9 +147,9 @@ class Af_Zz_Api_Resize extends Plugin {
 							$this->cache->getMimeType($local_filename));
 
 						if ($this->cache->getSize($resized_filename) > 0)
-							send_local_file($this->cache->getFullPath($resized_filename));
+							$this->cache->send($resized_filename);
 						else
-							send_local_file($this->cache->getFullPath($local_filename));
+							$this->cache->send($local_filename);
 					}
 
 				} else {
