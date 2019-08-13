@@ -105,8 +105,6 @@ class Af_Zz_Api_Resize extends Plugin {
 			return;
 		}
 
-		header("Content-Disposition: inline; filename=\"".basename($local_filename)."\"");
-
 		if ($this->cache->getSize($local_filename) > 0) {
 
 			if ($this->cache->getSize($resized_filename) > 0)
