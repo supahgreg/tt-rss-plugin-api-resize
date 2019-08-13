@@ -4,6 +4,9 @@ class Af_Zz_Api_Resize extends Plugin {
 	/* @var PluginHost $host */
 	private $host;
 
+	/* @var DiskCache $cache */
+	private $cache;
+
 	function about() {
 		return array(1.0,
 			"Resizes images as requested by API clients",
@@ -16,6 +19,7 @@ class Af_Zz_Api_Resize extends Plugin {
 
 	function init($host) {
 		$this->host = $host;
+		$this->cache = new DiskCache("images");
 
 		$host->add_hook($host::HOOK_RENDER_ARTICLE_API, $this);
 	}
@@ -92,28 +96,33 @@ class Af_Zz_Api_Resize extends Plugin {
 		$url = rewrite_relative_url(get_self_url_prefix(), $_REQUEST["url"]);
 		$width = (int) $_REQUEST["width"];
 
-		$local_filename = CACHE_DIR . "/images/" . sha1($url);
-		$flag_filename = CACHE_DIR . "/images/" . sha1($url) . ".flag";
-		$resized_filename = CACHE_DIR . "/images/" . sha1($url) . "-$width";
+		$local_filename = sha1($url);
+		$flag_filename = sha1($url) . ".flag";
+		$resized_filename = sha1($url) . "-$width";
 
-		if (!file_exists($flag_filename) || $width <= 0) {
+		if (!$this->cache->exists($flag_filename) || $width <= 0) {
 			header("Location: $url");
 			return;
 		}
 
 		header("Content-Disposition: inline; filename=\"".basename($local_filename)."\"");
 
-		if (file_exists($local_filename) && filesize($local_filename) > 0) {
+		if ($this->cache->getSize($local_filename) > 0) {
 
-			if (file_exists($resized_filename) && filesize($resized_filename) > 0)
-				send_local_file($resized_filename);
+			if ($this->cache->getSize($resized_filename) > 0)
+				send_local_file($this->cache->getFullPath($resized_filename));
 			else {
-				$this->make_thumbnail($local_filename, $resized_filename, $width, $width, mime_content_type($local_filename));
+				$this->make_thumbnail(
+					$this->cache->getFullPath($local_filename),
+					$this->cache->getFullPath($resized_filename),
+					$width,
+					$width,
+					$this->cache->getMimeType($local_filename));
 
-				if (file_exists($resized_filename) && filesize($resized_filename) > 0)
-					send_local_file($resized_filename);
+				if ($this->cache->getSize($resized_filename) > 0)
+					send_local_file($this->cache->getFullPath($resized_filename));
 				else
-					send_local_file($local_filename);
+					send_local_file($this->cache->getFullPath($local_filename));
 			}
 
 		} else {
@@ -121,19 +130,26 @@ class Af_Zz_Api_Resize extends Plugin {
 
 			if ($data) {
 
-				if (file_put_contents($local_filename, $data)) {
-					$mimetype = mime_content_type($local_filename);
+				if ($this->cache->put($local_filename, $data)) {
+
+					$mimetype = $this->cache->getMimeType($local_filename);
 					header("Content-type: $mimetype");
 
-					if (file_exists($resized_filename) && filesize($resized_filename) > 0)
-						send_local_file($resized_filename);
+					if ($this->cache->getSize($resized_filename) > 0)
+						send_local_file($this->cache->getFullPath($resized_filename));
 					else {
-						$this->make_thumbnail($local_filename, $resized_filename, $width, $width, mime_content_type($local_filename));
 
-						if (file_exists($resized_filename) && filesize($resized_filename) > 0)
-							send_local_file($resized_filename);
+						$this->make_thumbnail(
+							$this->cache->getFullPath($local_filename),
+							$this->cache->getFullPath($resized_filename),
+							$width,
+							$width,
+							$this->cache->getMimeType($local_filename));
+
+						if ($this->cache->getSize($resized_filename) > 0)
+							send_local_file($this->cache->getFullPath($resized_filename));
 						else
-							send_local_file($local_filename);
+							send_local_file($this->cache->getFullPath($local_filename));
 					}
 
 				} else {
@@ -174,11 +190,10 @@ class Af_Zz_Api_Resize extends Plugin {
 		}
 	}
 
-	function rewrite_url_if_needed($url, $width) {
+	private function rewrite_url_if_needed($url, $width) {
 		if (strpos($url, "data:") !== 0) {
-			$flag_filename = CACHE_DIR . "/images/" . sha1($url) . ".flag";
 
-			if (touch($flag_filename)) {
+			if ($this->cache->touch(sha1($url) . ".flag")) {
 				return get_self_url_prefix() . "/public.php?op=pluginhandler&plugin=af_zz_api_resize&pmethod=api_resize&url=" .
 					urlencode($url) . "&width=" . $width;
 			}
