@@ -105,9 +105,9 @@ class Af_Zz_Api_Resize extends Plugin {
 			return;
 		}
 
-		if ($this->cache->getSize($local_filename) > 0) {
+		if ($this->cache->exists($local_filename)) {
 
-			if ($this->cache->getSize($resized_filename) > 0)
+			if ($this->cache->exists($resized_filename))
 				$this->cache->send($resized_filename);
 			else {
 				$this->make_thumbnail(
@@ -117,7 +117,7 @@ class Af_Zz_Api_Resize extends Plugin {
 					$width,
 					$this->cache->getMimeType($local_filename));
 
-				if ($this->cache->getSize($resized_filename) > 0)
+				if ($this->cache->exists($resized_filename))
 					$this->cache->send($resized_filename);
 				else
 					$this->cache->send($local_filename);
@@ -133,7 +133,7 @@ class Af_Zz_Api_Resize extends Plugin {
 					$mimetype = $this->cache->getMimeType($local_filename);
 					header("Content-type: $mimetype");
 
-					if ($this->cache->getSize($resized_filename) > 0)
+					if ($this->cache->exists($resized_filename))
 						$this->cache->send($resized_filename);
 					else {
 
@@ -144,7 +144,7 @@ class Af_Zz_Api_Resize extends Plugin {
 							$width,
 							$this->cache->getMimeType($local_filename));
 
-						if ($this->cache->getSize($resized_filename) > 0)
+						if ($this->cache->exists($resized_filename))
 							$this->cache->send($resized_filename);
 						else
 							$this->cache->send($local_filename);
