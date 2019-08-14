@@ -237,7 +237,7 @@ class Af_Zz_Api_Resize extends Plugin {
 				}
 			}
 
-			$psrcs = $xpath->query("//picture/source");
+			$psrcs = $xpath->query("//picture/source[@src]");
 
 			foreach ($psrcs as $src) {
 				$new_src = $this->rewrite_url_if_needed($src->getAttribute("src"), $width);
