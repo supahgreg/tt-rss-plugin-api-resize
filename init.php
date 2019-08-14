@@ -95,6 +95,7 @@ class Af_Zz_Api_Resize extends Plugin {
 
 		$url = rewrite_relative_url(get_self_url_prefix(), $_REQUEST["url"]);
 		$width = (int) $_REQUEST["width"];
+		$force_stamp = sql_bool_to_bool($_REQUEST["force_stamp"]);
 
 		$local_filename = sha1($url);
 		$flag_filename = sha1($url) . ".flag";
@@ -116,7 +117,8 @@ class Af_Zz_Api_Resize extends Plugin {
 					$this->cache->getFullPath($resized_filename),
 					$width,
 					$width,
-					$this->cache->getMimeType($local_filename));
+					$this->cache->getMimeType($local_filename),
+					$force_stamp);
 
 				if ($this->cache->exists($resized_filename)) {
 					header("Location: " . $this->cache->getUrl($resized_filename));
@@ -145,7 +147,8 @@ class Af_Zz_Api_Resize extends Plugin {
 							$this->cache->getFullPath($resized_filename),
 							$width,
 							$width,
-							$this->cache->getMimeType($local_filename));
+							$this->cache->getMimeType($local_filename),
+							$force_stamp);
 
 						if ($this->cache->exists($resized_filename)) {
 							header("Location: " . $this->cache->getUrl($resized_filename));
@@ -194,12 +197,12 @@ class Af_Zz_Api_Resize extends Plugin {
 		}
 	}
 
-	private function rewrite_url_if_needed($url, $width) {
+	private function rewrite_url_if_needed($url, $width, $force_stamp = false) {
 		if (strpos($url, "data:") !== 0) {
 
 			if ($this->cache->touch(sha1($url) . ".flag")) {
 				return get_self_url_prefix() . "/public.php?op=pluginhandler&plugin=af_zz_api_resize&pmethod=api_resize&url=" .
-					urlencode($url) . "&width=" . $width;
+					urlencode($url) . "&width=" . $width . "&force_stamp=" . $force_stamp;
 			}
 		}
 
@@ -234,7 +237,7 @@ class Af_Zz_Api_Resize extends Plugin {
 			$vids = $xpath->query("//video[@poster]");
 
 			foreach ($vids as $vid) {
-				$new_poster = $this->rewrite_url_if_needed($vid->getAttribute("poster"), $width);
+				$new_poster = $this->rewrite_url_if_needed($vid->getAttribute("poster"), $width, true);
 
 				if ($new_poster != $vid->getAttribute("poster")) {
 					$vid->setAttribute("poster", $new_poster);
