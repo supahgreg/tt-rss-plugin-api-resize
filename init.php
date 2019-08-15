@@ -206,9 +206,15 @@ class Af_Zz_Api_Resize extends Plugin {
 	private function rewrite_url_if_needed($url, $width, $force_stamp = false) {
 		if (strpos($url, "data:") !== 0) {
 
-			if ($this->cache->touch(sha1($url) . ".flag")) {
-				return get_self_url_prefix() . "/public.php?op=pluginhandler&plugin=af_zz_api_resize&pmethod=api_resize&url=" .
-					urlencode($url) . "&width=" . $width . "&force_stamp=" . $force_stamp;
+			$local_filename = sha1($url) . "-$width";
+
+			if ($this->cache->exists($local_filename)) {
+				return $this->cache->getUrl($local_filename);
+			} else {
+				if ($this->cache->touch(sha1($url) . ".flag")) {
+					return get_self_url_prefix() . "/public.php?op=pluginhandler&plugin=af_zz_api_resize&pmethod=api_resize&url=" .
+						urlencode($url) . "&width=" . $width . "&force_stamp=" . $force_stamp;
+				}
 			}
 		}
 
