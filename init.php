@@ -1,5 +1,5 @@
 <?php
-class Af_Zz_Api_Resize extends Plugin {
+class Af_Api_Resize extends Plugin {
 
 	const MAX_WIDTH = 1024;
 
@@ -23,8 +23,8 @@ class Af_Zz_Api_Resize extends Plugin {
 		$this->host = $host;
 		$this->cache = new DiskCache("images");
 
-		$host->add_hook($host::HOOK_RENDER_ARTICLE_API, $this);
-		$host->add_hook($host::HOOK_ARTICLE_IMAGE, $this);
+		$host->add_hook($host::HOOK_RENDER_ARTICLE_API, $this, 999);
+		$host->add_hook($host::HOOK_ARTICLE_IMAGE, $this, 999);
 	}
 
 	private function make_thumbnail($input_filename, $output_filename, $dim_max_x = 600, $dim_max_y = 600, $content_type = "", $force_stamp = false) {
