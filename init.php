@@ -1,6 +1,8 @@
 <?php
 class Af_Zz_Api_Resize extends Plugin {
 
+	const MAX_WIDTH = 1024;
+
 	/* @var PluginHost $host */
 	private $host;
 
@@ -105,6 +107,9 @@ class Af_Zz_Api_Resize extends Plugin {
 			header("Location: $url");
 			return;
 		}
+
+		if ($width > Af_Zz_Api_Resize::MAX_WIDTH)
+			$width = Af_Zz_Api_Resize::MAX_WIDTH;
 
 		if ($this->cache->exists($local_filename)) {
 
