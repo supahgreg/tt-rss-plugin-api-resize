@@ -1,5 +1,5 @@
 <?php
-class Af_Api_Resize extends Plugin {
+class Api_Resize_Media extends Plugin {
 
 	const MAX_WIDTH = 1024;
 

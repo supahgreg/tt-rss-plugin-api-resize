@@ -15,7 +15,7 @@ Images are saved in a WEBP format.
 Plugin assumes your tt-rss image cache (``cache/images``) is writable 
 and GD library is available to PHP.
 
-1. git clone to ``plugins.local/af_api_resize`` and enable the plugin (preferences - plugins)
+1. git clone to ``plugins.local/api_resize_media`` and enable the plugin (preferences - plugins)
 2. Enable "downsample images" option in the API client (for example, tt-rss-android)
 
 ## License
