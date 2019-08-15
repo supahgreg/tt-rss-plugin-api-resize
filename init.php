@@ -211,7 +211,7 @@ class Api_Resize_Media extends Plugin {
 
 			$local_filename = sha1($url) . "-$width";
 
-			if (!$this->cache->exists($local_filename)) {
+			if ($this->cache->exists($local_filename)) {
 				return $this->cache->getUrl($local_filename);
 			} else {
 				if ($this->cache->touch(sha1($url) . ".flag")) {
