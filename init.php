@@ -62,6 +62,9 @@ class Af_Zz_Api_Resize extends Plugin {
 			if ($force_stamp || ($imageinfo && $imageinfo["mime"] == "image/gif")) {
 				$need_stamp = true;
 				imageFill($t_im, 0, 0, 0xffffff);
+			/*} else { -- this might make resized image significantly larger
+				imagealphablending($t_im, false);
+				imagesavealpha($t_im, true); */
 			}
 
 			imageCopyResampled($t_im, $o_im, 0, 0, 0, 0,
