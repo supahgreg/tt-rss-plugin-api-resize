@@ -112,8 +112,8 @@ class Api_Resize_Media extends Plugin {
 			return;
 		}
 
-		if ($width > Af_Zz_Api_Resize::MAX_WIDTH)
-			$width = Af_Zz_Api_Resize::MAX_WIDTH;
+		if ($width > Api_Resize_Media::MAX_WIDTH)
+			$width = Api_Resize_Media::MAX_WIDTH;
 
 		if ($this->cache->exists($local_filename)) {
 
@@ -215,7 +215,7 @@ class Api_Resize_Media extends Plugin {
 				return $this->cache->getUrl($local_filename);
 			} else {
 				if ($this->cache->touch(sha1($url) . ".flag")) {
-					return get_self_url_prefix() . "/public.php?op=pluginhandler&plugin=af_zz_api_resize&pmethod=api_resize&url=" .
+					return get_self_url_prefix() . "/public.php?op=pluginhandler&plugin=api_resize_media&pmethod=api_resize&url=" .
 						urlencode($url) . "&width=" . $width . "&force_stamp=" . $force_stamp;
 				}
 			}
