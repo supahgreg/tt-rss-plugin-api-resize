@@ -211,12 +211,12 @@ class Api_Resize_Media extends Plugin {
 
 			$local_filename = sha1($url) . "-$width";
 
-			if ($this->cache->exists($local_filename)) {
+			if (!$this->cache->exists($local_filename)) {
 				return $this->cache->getUrl($local_filename);
 			} else {
 				if ($this->cache->touch(sha1($url) . ".flag")) {
-					return get_self_url_prefix() . "/public.php?op=pluginhandler&plugin=api_resize_media&pmethod=api_resize&url=" .
-						urlencode($url) . "&width=" . $width . "&force_stamp=" . $force_stamp;
+					return $this->host->get_public_method_url($this, "api_resize",
+						["url" => $url, "width" => $width, "force_stamp" => $force_stamp]);
 				}
 			}
 		}
