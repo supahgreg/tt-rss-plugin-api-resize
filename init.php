@@ -29,6 +29,7 @@ class Api_Resize_Media extends Plugin {
 		$host->add_hook($host::HOOK_PREFS_TAB, $this);
 		$host->add_hook($host::HOOK_RENDER_ARTICLE_CDM, $this, 999);
 		$host->add_hook($host::HOOK_RENDER_ARTICLE, $this, 999);
+		$host->add_hook($host::HOOK_ENCLOSURE_ENTRY, $this, 999);
 	}
 
 	private function make_thumbnail($input_filename, $output_filename, $dim_max_x = 600, $dim_max_y = 600,
@@ -317,6 +318,15 @@ class Api_Resize_Media extends Plugin {
 		$article = $this->process_article(["headline" => ["content" => $content]], $width);
 
 		return ["", "", $article["content"]];
+	}
+
+	/** @noinspection PhpUnused */
+	function hook_enclosure_entry($enc) {
+		$force_width = (int) $this->host->get($this, "force_width", 0);
+
+		$enc["content_url"] = $this->rewrite_url_if_needed($enc["content_url"], $force_width);
+
+		return $enc;
 	}
 
 	/** @noinspection PhpUnused */
