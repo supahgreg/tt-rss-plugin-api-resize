@@ -246,13 +246,26 @@ class Api_Resize_Media extends Plugin {
 			$imgs = $xpath->query("//img[@src]");
 
 			foreach ($imgs as $img) {
-				$new_src = $this->rewrite_url_if_needed($img->getAttribute("src"), $width);
+				$orig_src = $img->getAttribute("src");
+				$new_src = $this->rewrite_url_if_needed($orig_src, $width);
 
-				if ($new_src != $img->getAttribute("src")) {
+				if ($new_src != $orig_src) {
+					$need_saving = true;
+
+					$parent = $img->parentNode;
+
+					if ($parent && $parent->tagName != "a") {
+						$img_link = $doc->createElement("a");
+						$img_link->setAttribute("href", $orig_src);
+						$img_link->setAttribute("target", "_blank");
+
+						$parent->replaceChild($img_link, $img);
+
+						$img_link->appendChild($img);
+					}
+
 					$img->setAttribute("src", $new_src);
 					$img->removeAttribute("srcset");
-
-					$need_saving = true;
 				}
 			}
 
