@@ -312,7 +312,9 @@ class Api_Resize_Media extends Plugin {
 
 	/** @noinspection PhpUnused */
 	function hook_article_image($enclosures, $content, $site_url) {
-		$article = $this->process_article(["headline" => ["content" => $content]]);
+		$width = (int) clean($_REQUEST["resize_width"]);
+
+		$article = $this->process_article(["headline" => ["content" => $content]], $width);
 
 		return ["", "", $article["content"]];
 	}
