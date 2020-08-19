@@ -3,6 +3,8 @@
 Downsamples images if an API client requests the backend to do so. Useful for
 slow or unreliable network connections, i.e. mobile internet.
 
+May also be enabled through the web UI (Preferences -> Feeds).
+
 This plugin handles an additional parameter passed to ``getHeadlines`` 
 or ``getArticle`` API calls:
 
