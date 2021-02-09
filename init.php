@@ -288,7 +288,7 @@ class Api_Resize_Media extends Plugin {
 			}
 		}
 
-		if (is_array($article["attachments"])) {
+		if (isset($article["attachments"]) && is_array($article["attachments"])) {
 			$tmp =& $article["attachments"];
 
 			for ($i = 0; $i < count($tmp); $i++) {
