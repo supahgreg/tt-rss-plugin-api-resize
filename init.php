@@ -406,7 +406,7 @@ class Api_Resize_Media extends Plugin {
 
 		print "</fieldset>";
 
-		print_button("submit", $this->__( "Save"), "class='alt-primary'");
+		print \Controls\submit_tag($this->__( "Save"));
 
 		print "</form>";
 
