@@ -392,9 +392,9 @@ class Api_Resize_Media extends Plugin {
 			}
 			</script>";
 
-		print_hidden("op", "pluginhandler");
-		print_hidden("method", "save");
-		print_hidden("plugin", "api_resize_media");
+		print \Controls\hidden_tag("op", "pluginhandler");
+		print \Controls\hidden_tag("method", "save");
+		print \Controls\hidden_tag("plugin", "api_resize_media");
 
 		print "<h2>" . $this->__( "Global settings") . "</h2>";
 
