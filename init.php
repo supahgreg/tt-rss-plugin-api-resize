@@ -208,7 +208,7 @@ class Api_Resize_Media extends Plugin {
 	}
 
 	private function rewrite_url_if_needed($url, $width, $force_stamp = false) {
-		if (strpos($url, "data:") !== 0) {
+		if (strpos($url, "data:") !== 0 && $width > 0) {
 
 			$local_filename = sha1($url) . "-$width";
 
