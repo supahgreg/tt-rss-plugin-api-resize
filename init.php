@@ -372,43 +372,37 @@ class Api_Resize_Media extends Plugin {
 		if ($args != "prefFeeds") return;
 
 		$force_width = (int) $this->host->get($this, "force_width", 0);
+		?>
 
-		print "<div dojoType='dijit.layout.AccordionPane'
-			title=\"<i class='material-icons'>photo</i> ".$this->__( 'Resize media on the fly (api_resize_media)')."\">";
+		<div dojoType='dijit.layout.AccordionPane'
+			title="<i class='material-icons'>photo</i> <?= $this->__( 'Resize media on the fly (api_resize_media)') ?>">
 
-		print "<form dojoType='dijit.form.Form'>";
+			<form dojoType='dijit.form.Form'>
 
-		print "<script type='dojo/method' event='onSubmit' args='evt'>
-			evt.preventDefault();
-			if (this.validate()) {
-				console.log(dojo.objectToQuery(this.getValues()));
-				new Ajax.Request('backend.php', {
-					parameters: dojo.objectToQuery(this.getValues()),
-					onComplete: function(transport) {
-						Notify.info(transport.responseText);
+				<?= \Controls\pluginhandler_tags($this, "save") ?>
+
+				<script type="dojo/method" event="onSubmit" args="evt">
+					evt.preventDefault();
+					if (this.validate()) {
+						xhrPost("backend.php", this.getValues(), (transport) => {
+							Notify.info(transport.responseText);
+						})
 					}
-				});
-				//this.reset();
-			}
-			</script>";
+				</script>
 
-		print \Controls\pluginhandler_tags($this, "save");
+				<fieldset>
+					<label><?= $this->__( "Also resize in web UI (width, 0 - disables)") ?></label>
+					<input dojoType='dijit.form.NumberSpinner'
+						required='1' name='force_width' id='api_resize_force_width' value="<?= $force_width ?>"> <?= $this->__('pixels') ?>
+				</fieldset>
 
-		print "<h2>" . $this->__( "Global settings") . "</h2>";
+				<hr/>
 
-		print "<fieldset>";
+				<?= \Controls\submit_tag($this->__( "Save")) ?>
+			</form>
 
-		print "<label>".$this->__( "Also resize in web UI (width, 0 - disables)")."</label>";
-		print "<input dojoType='dijit.form.NumberSpinner'
-			required='1' name='force_width' id='api_resize_force_width' value='$force_width'> " . $this->__('pixels');
-
-		print "</fieldset>";
-
-		print \Controls\submit_tag($this->__( "Save"));
-
-		print "</form>";
-
-		print "</div>";
+		</div>
+		<?php
 	}
 
 	function save() {
