@@ -404,7 +404,7 @@ class Api_Resize_Media extends Plugin {
 
 				<fieldset class='prefs'>
 					<label><?= $this->__( "Output WEBP quality:") ?></label>
-					<input dojoType='dijit.form.NumberSpinner' min='1' constraints='{min:1,max:100,places:0}'
+					<input dojoType='dijit.form.NumberSpinner' constraints='{min:0,max:100,places:0}'
 						title="<?= $this->__("This setting is local to current preference profile.") ?>"
 						required='1' name='quality' value="<?= $quality ?>">
 				</fieldset>
