@@ -513,7 +513,7 @@ class Api_Resize_Media extends Plugin {
 					<input dojoType='dijit.form.ValidationTextBox'
 						regexp='[0-9, ]*'
 						placeholder='810, 900, 1200'
-						title="<?= $this->__("This is a global setting.") ?>"
+						title="<?= $this->__("This is a global setting. Enabling this can significantly increase local media cache size.") ?>"
 						name='prepare_widths' value="<?= $prepare_widths ?>">
 						&nbsp;
 						<?= $this->__('(comma-separated list, disabled if empty)') ?>
