@@ -204,6 +204,7 @@ class Api_Resize_Media extends Plugin {
 					$force_stamp,
 					$quality);
 
+				// @phpstan-ignore-next-line
 				if ($this->cache->exists($resized_filename)) {
 					header("Location: " . $this->cache->get_url($resized_filename));
 					return;
@@ -232,6 +233,7 @@ class Api_Resize_Media extends Plugin {
 							$force_stamp,
 							$quality);
 
+						// @phpstan-ignore-next-line
 						if ($this->cache->exists($resized_filename)) {
 							header("Location: " . $this->cache->get_url($resized_filename));
 							return;
