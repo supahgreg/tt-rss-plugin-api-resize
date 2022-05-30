@@ -16,7 +16,7 @@ class Api_Resize_Media extends Plugin {
 			"Resizes media on the fly (for API clients or web UI)",
 			"fox",
 			false,
-			"https://git.tt-rss.org/fox/ttrss-api-resize");
+			"https://dev.tt-rss.org/fox/ttrss-api-resize");
 	}
 
 	function is_public_method($method) {
