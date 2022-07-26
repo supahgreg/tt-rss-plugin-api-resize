@@ -91,8 +91,8 @@ class Api_Resize_Media extends Plugin {
 					$sy = imagesy($stamp);
 
 					imagecopy($t_im, $stamp,
-						imagesx($t_im)/2 - $sx/2,
-						imagesy($t_im)/2 - $sy/2,
+						(int)(imagesx($t_im)/2 - $sx/2),
+						(int)(imagesy($t_im)/2 - $sy/2),
 						0, 0,
 						imagesx($stamp), imagesy($stamp));
 				}
