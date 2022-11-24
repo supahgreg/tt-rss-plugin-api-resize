@@ -137,8 +137,7 @@ class Api_Resize_Media extends Plugin {
 			return;
 		}
 
-		if (!$this->cache->exists($local_filename_flag))
-			$this->cache->put($local_filename_flag, "");
+		$this->cache->put($local_filename_flag, "");
 
 		if (!$this->cache->exists($local_filename)) {
 			$data = UrlHelper::fetch(["url" => $url, "max_size" => Config::get(Config::MAX_CACHE_FILE_SIZE)]);
