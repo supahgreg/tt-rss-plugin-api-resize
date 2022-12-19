@@ -28,7 +28,7 @@ class Api_Resize_Media extends Plugin {
 
 	function init($host) {
 		$this->host = $host;
-		$this->cache = new DiskCache("images");
+		$this->cache = DiskCache::instance("images");
 
 		$host->add_hook($host::HOOK_RENDER_ARTICLE_API, $this, 999);
 		$host->add_hook($host::HOOK_ARTICLE_IMAGE, $this, 999);
