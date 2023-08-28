@@ -147,9 +147,9 @@ class Api_Resize_Media extends Plugin {
 		if ($this->cache->exists($local_filename_flag)) {
 			Debug::log("[api_resize_media] $local_filename_flag exists, looks like we failed on this URL before; skipping.", Debug::LOG_VERBOSE);
 			return;
+		} else {
+			$this->cache->put($local_filename_flag, "");
 		}
-
-		$this->cache->put($local_filename_flag, "");
 
 		if (!$this->cache->exists($local_filename)) {
 			$data = UrlHelper::fetch(["url" => $url, "max_size" => Config::get(Config::MAX_CACHE_FILE_SIZE)]);
