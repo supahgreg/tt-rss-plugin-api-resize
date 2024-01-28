@@ -487,6 +487,7 @@ class Api_Resize_Media extends Plugin {
 					$widths, true);
 			}
 
+			/** @var FeedEnclosure $enc */
 			foreach ($article["enclosures"] as $enc) {
 				if (preg_match("/image/", $enc->type)) {
 					$this->prepare_thumbnails(
